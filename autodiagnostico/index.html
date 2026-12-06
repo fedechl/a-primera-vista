@@ -252,6 +252,7 @@ if(!window.APV_PRUEBA){var s=document.createElement('script');s.defer=true;s.src
     <p class="chico" id="rpred" style="text-align:center"></p>
     <h2 id="rt"></h2>
     <p id="rp"></p>
+    <div class="regla" id="rhaz"><strong>Hacé esto primero.</strong> <span id="rhazt"></span></div>
     <div class="cierre oculto" id="oferta" style="background:var(--hoja);color:var(--tinta);border:2px solid var(--azul)">
       <div class="kicker">Otro desafío</div>
       <h2 style="color:var(--azul)" id="ofertat"></h2>
@@ -459,6 +460,13 @@ if(!window.APV_PRUEBA){var s=document.createElement('script');s.defer=true;s.src
       cta='Mandame tus dos números y contame cómo te fue.';
     }
     $('#rt').textContent=t; $('#rp').innerHTML=p; $('#ctat').textContent=cta;
+    // «Hacé esto primero»: una acción concreta por camino (aprobado por Fede, 06/12/2026)
+    var haz;
+    if(r.res==='nose') haz='La próxima vez que leas, antes de escuchar cualquier referencia, marcá en la partitura dónde creés que cantaste otra cosa. Recién después escuchá y compará. No importa si acertás. Importa que empieces a decidirlo vos.';
+    else if(r.res==='otra') haz='Volvé al lugar donde cantaste otra cosa. Cantá lo que te salió y después lo que estaba escrito. Lo que cantaste no fue casualidad: es lo que tu oído esperaba que viniera. Fijate qué pasaba justo antes. Ahí es donde hay que frenar y decidir.';
+    else if(tope && r.b>=st.a) haz='Leé una línea que no sea de tu voz (la de otra cuerda, o una de violín) y anotá en qué lugares sabías la nota antes de cantarla y en cuáles te salió. Esa lista es tu mapa.';
+    else haz='En la próxima lectura, cada vez que la melodía deje de moverse nota a nota, frená un instante y decidí qué nota viene antes de cantarla. Si ya la sabías, no perdiste nada. Si no, encontraste dónde trabajar.';
+    $('#rhazt').textContent=haz;
     var ofrecer=bien && !tope && r.b>=st.a;
     $('#oferta').classList.toggle('oculto',!ofrecer);
     if(ofrecer) $('#ofertat').textContent='¿Te animás con la lectura '+(r.frag+2)+' de 4?';
