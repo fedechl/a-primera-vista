@@ -14,7 +14,7 @@ Reemplazo de Agora para el **Diagnóstico** y el **Encuentro a medida**. Página
 
 Precios y horarios: `api/_lib.js` (y los textos de `reservar/index.html`). Si cambian en 05 · Precios y reglas, se cambian en los dos.
 
-Versión publicada del Apps Script: 17 (23/11/2026: los feriados no muestran el bloque «Disponible»; 21/11/2026: el mail de confirmación del Kit lleva el formulario P03; clave antes de la configuración; crédito del Diagnóstico desde el Diagnóstico; mail «Venta web» alineado con Muse; Niveles 2 y 3 por Fichas recién con el encuentro 8; post-audición: «te escribo para dejarla agendada»; crédito nombrado según su origen; la reserva guardada en el calendario nunca pasa de 1.000 caracteres; tope de 2 reservas sin pagar por mail o WhatsApp; acceso a Niveles 2 y 3 por mail).
+Versión publicada del Apps Script: 18 (08/12/2026: T44, acción `lamina` y archivo `Lamina.gs`; 23/11/2026: los feriados no muestran el bloque «Disponible»; 21/11/2026: el mail de confirmación del Kit lleva el formulario P03; clave antes de la configuración; crédito del Diagnóstico desde el Diagnóstico; mail «Venta web» alineado con Muse; Niveles 2 y 3 por Fichas recién con el encuentro 8; post-audición: «te escribo para dejarla agendada»; crédito nombrado según su origen; la reserva guardada en el calendario nunca pasa de 1.000 caracteres; tope de 2 reservas sin pagar por mail o WhatsApp; acceso a Niveles 2 y 3 por mail).
 
 ## Variables de entorno en Vercel
 
@@ -35,6 +35,15 @@ Sin `GAS_URL` la página anda en **modo prueba**: muestra horarios de muestra y 
 ## Apps Script (una sola vez)
 
 1. script.google.com › Proyecto nuevo «APV · Reservas», con la cuenta de Fede.
-2. Pegar `Reservas.gs`. En Configuración del proyecto, tildar «Mostrar appsscript.json» y pegar `appsscript.json`.
+2. Pegar `Reservas.gs` y, en un archivo aparte del mismo proyecto, `Lamina.gs`. En Configuración del proyecto, tildar «Mostrar appsscript.json» y pegar `appsscript.json`.
 3. Correr `instalar()` y aceptar los permisos. Crea el calendario «APV · Disponibilidad» y los activadores. Copiar del registro la clave (`GAS_SECRET`).
 4. Implementar › Nueva implementación › Aplicación web (Ejecutar como: yo · Acceso: cualquier persona). Copiar la URL (`GAS_URL`).
+
+## T44 · Lámina «Las alteraciones son lugares» (08/12/2026)
+
+Página: `leeraprimeravista.com/alteraciones` (`alteraciones/index.html`). Pide el nombre y después el mail, de a una pregunta.
+
+1. La página le pega a `/api/alteraciones` y Vercel a la misma aplicación web de Apps Script (acción `lamina`, en `Lamina.gs`), con la misma clave. No usa variables nuevas.
+2. Cada pedido es una fila en 02 · Métricas de impacto › **«Captación · Lámina alteraciones»** (Fecha, Nombre, Mail, Origen, Mail enviado) y dispara **una sola vez** el mail de entrega, desde la cuenta de Fede, con la lámina en PDF adjunta. No es una secuencia: no sale nada más después. Las respuestas le llegan a Fede.
+3. El asunto, el texto del mail y la lámina están aprobados por Fede (08/12/2026) y viven en `Lamina.gs` (el PDF, en base64, al final del archivo). No se cambian sin su OK. Si cambian, se publica una versión nueva del Apps Script.
+4. Cuidados: el mismo mail no vuelve a pedirla en 10 minutos; un campo trampa frena los envíos automáticos; y la lámina deja siempre 30 mails del cupo diario de la cuenta (100) para las reservas. Si el cupo del día se agota, el pedido queda con «Mail enviado» vacío, la página avisa que llega en las próximas horas y `limpiar()` lo manda solo, una vez, cuando vuelve a haber cupo.

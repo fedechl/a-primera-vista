@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las alteraciones son lugares · A Primera Vista</title>
+<meta name="description" content="Una lámina para leer las alteraciones como lugares en una línea. Te la mando por mail.">
+<meta property="og:title" content="Las alteraciones son lugares">
+<meta property="og:description" content="Una lámina de A Primera Vista, con Fede Chlopecki.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leeraprimeravista.com/alteraciones">
+<link rel="canonical" href="https://leeraprimeravista.com/alteraciones">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #052E5E; --azul-hondo: #031F41; --dorado: #CD9E34; --dorado-claro: #E4C278;
+    --papel: #F5F7FA; --linea: #D6DDE7; --texto: #052E5E; --texto-suave: #3D5576;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--papel); color: var(--texto); font-family: "Spectral", Georgia, serif; font-size: 19px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; border-radius: 2px; }
+  .contenedor { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  .portada { background: var(--azul); color: #fff; padding: 52px 0 64px; }
+  .marca { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dorado-claro); }
+  h1 { font-weight: 500; font-size: clamp(42px, 9vw, 68px); line-height: 1.04; letter-spacing: -0.015em; margin-top: 10px; }
+  .bajada { font-size: clamp(20px, 3.2vw, 23px); color: rgba(255,255,255,0.85); line-height: 1.4; margin-top: 18px; max-width: 34ch; }
+
+
+  section { padding: 44px 0 64px; }
+
+  .idea { font-size: 22px; line-height: 1.45; font-style: italic; padding-left: 20px; border-left: 3px solid var(--dorado); margin-bottom: 36px; }
+  .pedido { margin-top: 0; padding: 28px 24px; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
+  .pedido h2 { font-weight: 500; font-size: clamp(26px, 5vw, 32px); line-height: 1.15; }
+  .paso { margin-top: 20px; }
+  .paso[hidden] { display: none; }
+  label { display: block; font-size: 20px; margin-bottom: 10px; }
+  input { width: 100%; font: inherit; font-size: 19px; color: var(--azul); padding: 13px 16px; border: 1.5px solid var(--linea); border-radius: 8px; background: var(--papel); }
+  input:focus { outline: none; border-color: var(--dorado); }
+  .boton { display: inline-block; margin-top: 16px; background: var(--dorado); color: var(--azul-hondo); font-family: inherit; font-size: 19px; font-weight: 600; border: 0; cursor: pointer; padding: 14px 28px; border-radius: 999px; }
+  .boton:hover { background: var(--dorado-claro); }
+  .boton[disabled] { opacity: 0.6; cursor: default; }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .por-que { font-size: 16px; color: var(--texto-suave); margin-top: 14px; }
+  .error { font-size: 16px; color: #9B2C2C; margin-top: 8px; min-height: 1em; }
+  .listo p + p { margin-top: 10px; }
+
+  .lema { font-style: italic; font-size: 26px; margin-top: 48px; }
+  footer { background: var(--azul-hondo); color: rgba(255,255,255,0.75); font-size: 16px; padding: 36px 0; }
+  footer .nombre { color: #fff; }
+  @media (max-width: 480px) {
+    body { font-size: 18px; }
+    .portada { padding: 40px 0 60px; }
+    .boton { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="portada">
+    <div class="contenedor">
+      <p class="marca">A Primera Vista</p>
+      <h1>Las alteraciones son lugares</h1>
+      <p class="bajada">Nos enseñaron que el sostenido sube, el bemol baja y el becuadro neutraliza. Sirve como atajo, pero la partitura funciona de otra manera.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="contenedor">
+
+      <p class="idea">Una alteración no sube ni baja la nota: indica en qué lugar de la línea queda, y hacia dónde se movió depende de dónde estaba.</p>
+
+      <form class="pedido" id="pedido" novalidate>
+        <h2>Te la mando por mail</h2>
+
+        <div class="paso" id="paso-nombre">
+          <label for="nombre">¿Cómo te llamás?</label>
+          <input id="nombre" name="nombre" autocomplete="given-name" required>
+          <p class="error" id="error-nombre"></p>
+          <button class="boton" type="button" id="seguir">Seguir</button>
+        </div>
+
+        <div class="paso" id="paso-mail" hidden>
+          <label for="mail">¿A qué mail te la mando?</label>
+          <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" required>
+          <p class="error" id="error-mail"></p>
+          <input class="trampa" name="apv_x" id="apv_x" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="boton" type="submit" id="mandar">Mandame la lámina</button>
+          <p class="por-que">Te llega en un mail mío, con la lámina adjunta. Si me contestás, te leo yo.</p>
+        </div>
+
+        <div class="paso listo" id="paso-listo" hidden>
+          <p><strong id="saludo">Listo.</strong></p>
+          <p id="listo-texto">Fijate en tu mail: te la acabo de mandar. Si no la ves en unos minutos, revisá la carpeta de promociones o de spam.</p>
+        </div>
+      </form>
+
+      <p class="lema">Que la partitura te hable.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p><span class="nombre">A Primera Vista</span>, con Fede Chlopecki.</p>
+    <p>leeraprimeravista.com</p>
+  </div>
+</footer>
+
+<script>
+  // T44 · El pedido va a /api/alteraciones: se guarda en 02 › Captación · Lámina alteraciones y dispara
+  // una sola vez el mail de entrega, desde la cuenta de Fede, con la lámina adjunta. No es una secuencia.
+  const $ = (id) => document.getElementById(id);
+
+  // Origen de la primera visita (30 días), igual que la landing, /kit, el autodiagnóstico y la página de
+  // reservas: marca ?o=, utm_source o el sitio de donde vino.
+  let origen = '';
+  try {
+    const q = new URLSearchParams(location.search);
+    let guardado = null; try { guardado = JSON.parse(localStorage.getItem('apv_origen_v2') || 'null'); } catch (e) {}
+    if (guardado && Date.now() - guardado.t > 2592000000) guardado = null;
+    const marca = (q.get('o') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+    const ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+    const deAfuera = ref && !/aprimeravista|leeraprimeravista/.test(ref) ? ref : '';
+    origen = sessionStorage.getItem('apv_origen') || (guardado && guardado.o) || marca || deAfuera || (ref ? 'web propia' : 'directo');
+    if (!guardado) { try { localStorage.setItem('apv_origen_v2', JSON.stringify({ o: marca || deAfuera || 'directo', t: Date.now() })); } catch (e) {} }
+    sessionStorage.setItem('apv_origen', origen);
+  } catch (e) {}
+
+  $('seguir').addEventListener('click', () => {
+    const n = $('nombre').value.trim();
+    if (!n) { $('error-nombre').textContent = 'Escribí tu nombre para seguir.'; return; }
+    $('error-nombre').textContent = '';
+    $('paso-nombre').hidden = true; $('paso-mail').hidden = false; $('mail').focus();
+  });
+  $('nombre').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('seguir').click(); } });
+
+  let enviando = false;
+  $('pedido').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (enviando) return;
+    const n = $('nombre').value.trim();
+    const m = $('mail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { $('error-mail').textContent = 'Revisá el mail: parece que le falta algo.'; return; }
+    $('error-mail').textContent = '';
+    enviando = true; $('mandar').disabled = true;
+    let aviso = 'No pude mandarla ahora. Probá de nuevo en un rato.';
+    try {
+      const r = await fetch('/api/alteraciones', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: n, mail: m, origen: origen, apv_x: $('apv_x').value }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) { if (j.error) aviso = j.error; throw new Error('sin envío'); }
+      $('saludo').textContent = 'Listo, ' + n + '.';
+      // Si hoy se agotó el cupo de mails de la cuenta, el mail sale solo unas horas después.
+      if (j.enviado === false) $('listo-texto').textContent = 'Te la mando por mail en las próximas horas. Si no la ves, revisá la carpeta de promociones o de spam.';
+      $('paso-mail').hidden = true; $('paso-listo').hidden = false;
+    } catch (err) {
+      $('error-mail').textContent = aviso;
+      enviando = false; $('mandar').disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

@@ -62,7 +62,8 @@ function doPost(e) {
     // Las tareas automáticas (limpiar, recordatorios) no reciben la configuración: queda guardada la última.
     if (b.cfg) PropertiesService.getScriptProperties().setProperty('CFG', JSON.stringify({ muse: b.cfg.muse, avisos: b.cfg.avisos, ventas: b.cfg.ventas, sitio: b.cfg.sitio, whatsapp: b.cfg.whatsapp, feriadosSheet: b.cfg.feriadosSheet }));
     var acciones = { ocupado: ocupado, retener: retener, confirmar: confirmar, estado: estado, liberar: liberar, mover: mover, credito: credito,
-      habilitado: habilitado, pedirAcceso: pedirAcceso, habilitar: habilitar, evento: evento, accesoPorMail: accesoPorMail };
+      habilitado: habilitado, pedirAcceso: pedirAcceso, habilitar: habilitar, evento: evento, accesoPorMail: accesoPorMail,
+      lamina: lamina }; // lamina: T44, en Lamina.gs
     if (!acciones[b.accion]) throw new Error('acción desconocida');
     salida = acciones[b.accion](b);
   } catch (err) {
@@ -608,6 +609,7 @@ function limpiar() {
   });
   var c = JSON.parse(PropertiesService.getScriptProperties().getProperty('CFG') || '{}');
   sacarDisponibleEnFeriados(c);
+  laminasPendientes(c); // T44 (Lamina.gs): pedidos de la lámina que quedaron sin mail por el cupo del día
   Object.keys(vencidas).forEach(function (id) { avisarSinPagar(c, id, vencidas[id].r, vencidas[id].inicio); });
 }
 
